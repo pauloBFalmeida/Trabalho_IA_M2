@@ -1,7 +1,5 @@
 extends Spatial
 
-export(NodePath) var cerebro_path
-
 onready var mesh_plane = get_node("Plane")
 
 var cerebro
@@ -10,8 +8,11 @@ var alcance
 var mostrar = false
 
 
-func _ready():
-	cerebro = get_node(cerebro_path)
+func set_cerebro(_cerebro):
+	cerebro = _cerebro
+	iniciar()
+
+func iniciar():
 	alcance = cerebro.PERSEGUIR_RANGE
 	
 	ajustar_tamanho(alcance)

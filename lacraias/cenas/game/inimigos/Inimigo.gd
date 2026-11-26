@@ -17,6 +17,7 @@ var cos_meio_sqrd
 
 var jogador
 var cerebro
+var cerebro_ref
 
 var mesh_imagem
 var ultimo_angulo = 0.0
@@ -44,10 +45,13 @@ func _ready():
 	
 	jogador = get_node(jogador_path)
 	mesh_imagem = get_node(mesh_imagem_path)
-	sprite_visao = get_node(sprite_visao_path)
 	
 	cerebro = get_node(cerebro_path)
 	cerebro.set_fixed_process(true)
+	cerebro_ref = weakref(cerebro)
+	
+	sprite_visao = get_node(sprite_visao_path)
+	sprite_visao.set_cerebro(cerebro)
 	
 	tween = get_node("Tween")
 	tween.connect("tween_complete", self, "_on_tween_complete")
@@ -136,8 +140,16 @@ func atacar_jogador():
 
 func _on_TimerAtaque_timeout():
 	esta_cooldown_ataque = false
-	if cerebro:
-		cerebro.set_imovel(false)
+
+	# se nao existir mais o cerebro, entao nao faca (is_instance_valid)
+	if cerebro_ref == null:
+		return
+	
+	var _cerebro = cerebro_ref.get_ref()
+	if _cerebro:
+		_cerebro.set_imovel(false)
+	else:
+		cerebro_ref = null
 
 # Tween
 # ---------------------------------------------------------

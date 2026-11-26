@@ -164,7 +164,6 @@ material/0 = null
 _import_path = NodePath(".")
 _import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 script/script = ExtResource( 6 )
-cerebro_path = NodePath("../CerebroBesouro")
 
 [node name="Plane" type="MeshInstance" parent="Sprite3DVisao"]
 
