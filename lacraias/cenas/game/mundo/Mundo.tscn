@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=1]
+[gd_scene load_steps=7 format=1]
 
 [ext_resource path="res://cenas/game/mundo/Mundo.gd" type="Script" id=1]
 [ext_resource path="res://cenas/game/mundo/camera.gd" type="Script" id=2]
 [ext_resource path="res://cenas/game/personagem/Personagem.tscn" type="PackedScene" id=3]
 [ext_resource path="res://cenas/game/inimigos/aranha/InimigoAranha.tscn" type="PackedScene" id=4]
+[ext_resource path="res://cenas/game/inimigos/besouro/InimigoBesouro.tscn" type="PackedScene" id=5]
 
 [sub_resource type="Environment" id=1]
 
@@ -137,6 +138,11 @@ mesh/skeleton = NodePath("..")
 [node name="InimigoAranha" parent="." instance=ExtResource( 4 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.477342, 0, -0.0545689 )
+jogador_path = NodePath("../Personagem")
+
+[node name="InimigoBesouro" parent="." instance=ExtResource( 5 )]
+
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.299488, 0, 0 )
 jogador_path = NodePath("../Personagem")
 
 

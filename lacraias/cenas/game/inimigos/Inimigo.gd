@@ -136,7 +136,8 @@ func atacar_jogador():
 
 func _on_TimerAtaque_timeout():
 	esta_cooldown_ataque = false
-	cerebro.set_imovel(false)
+	if cerebro:
+		cerebro.set_imovel(false)
 
 # Tween
 # ---------------------------------------------------------
