@@ -67,3 +67,10 @@ func _acao_estado(delta):
 
 func set_imovel(_imovel):
 	esta_imovel = _imovel
+
+func deve_mostrar_visao():
+	return (
+		estado_atual == IDLE
+		and
+		not esta_imovel
+	)

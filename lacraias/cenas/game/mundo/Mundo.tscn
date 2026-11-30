@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=1]
+[gd_scene load_steps=9 format=1]
 
 [ext_resource path="res://cenas/game/mundo/Mundo.gd" type="Script" id=1]
 [ext_resource path="res://cenas/game/mundo/camera.gd" type="Script" id=2]
@@ -6,6 +6,7 @@
 [ext_resource path="res://cenas/game/inimigos/aranha/InimigoAranha.tscn" type="PackedScene" id=4]
 [ext_resource path="res://cenas/game/inimigos/besouro/InimigoBesouro.tscn" type="PackedScene" id=5]
 [ext_resource path="res://cenas/game/inimigos/abelha/InimigoAbelha.tscn" type="PackedScene" id=6]
+[ext_resource path="res://cenas/game/boss/InimigoBoss.tscn" type="PackedScene" id=7]
 
 [sub_resource type="Environment" id=1]
 
@@ -150,5 +151,17 @@ jogador_path = NodePath("../Personagem")
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.997816 )
 jogador_path = NodePath("../Personagem")
+
+[node name="InimigoAbelha1" parent="." instance=ExtResource( 6 )]
+
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.06165, 0, -0.997816 )
+jogador_path = NodePath("../Personagem")
+
+[node name="InimigoBoss" parent="." instance=ExtResource( 7 )]
+
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.99016, 0, 0 )
+jogador_path = NodePath("../Personagem")
+dano_ataque = 20
+vida_max = 100
 
 

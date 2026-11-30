@@ -21,11 +21,7 @@ func iniciar():
 
 
 func _fixed_process(delta):
-	mostrar = (
-		cerebro.estado_atual == cerebro.IDLE
-		and
-		not cerebro.esta_imovel
-	)
+	mostrar = cerebro.deve_mostrar_visao()
 	
 	if not mostrar:
 		hide()
