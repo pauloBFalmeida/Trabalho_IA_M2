@@ -1,33 +1,8 @@
-extends Node
+## Cerebro Besouro
+## extends Cerebro
+##
+extends "res://cenas/game/inimigos/Cerebro.gd"
 
-export(float) var PERSEGUIR_RANGE = 0.5
-export(float) var ATACAR_RANGE = 0.12
-export(float) var MUITO_PROXIMO_RANGE = 0.2
-
-const IDLE = 0
-const PERSEGUIR = 1
-const ATACAR = 2
-
-var estado_atual = IDLE
-
-var inimigo
-
-var esta_imovel = false
-
-# Ready e Process
-# ---------------------------------------------------------
-
-func _ready():
-	inimigo = get_parent()
-
-func _fixed_process(delta):
-	# acoes do estado atual
-	_acao_estado(delta)
-
-	# verifica proximo estado
-	var prox_estado = _verifica_prox_estado()
-	if prox_estado != estado_atual:
-		_troca_estado(prox_estado)
 
 # Troca de Estados
 # ---------------------------------------------------------
@@ -42,15 +17,6 @@ func _verifica_prox_estado():
 		return PERSEGUIR
 	return IDLE
 
-func _troca_estado(prox_estado):
-	estado_atual = prox_estado
-	# if estado_atual == IDLE:
-	# 	print("Estado: IDLE")
-	# elif estado_atual == PERSEGUIR:
-	# 	print("Estado: PERSEGUIR")
-	# elif estado_atual == ATACAR:
-	# 	print("Estado: ATACAR")
-
 # Acao de cada Estado
 # ---------------------------------------------------------
 
@@ -64,9 +30,6 @@ func _acao_estado(delta):
 
 # Externo
 # ---------------------------------------------------------
-
-func set_imovel(_imovel):
-	esta_imovel = _imovel
 
 func deve_mostrar_visao():
 	return (
