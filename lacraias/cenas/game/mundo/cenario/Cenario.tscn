@@ -7,13 +7,12 @@
 
 [sub_resource type="SphereShape" id=1]
 
-radius = 0.236095
+radius = 0.0491599
 
 [node name="Chao" type="Spatial"]
 
 _import_path = NodePath(".")
 _import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
-transform/local = Transform( 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0 )
 
 [node name="PlaneChao" type="MeshInstance" parent="."]
 

@@ -65,6 +65,11 @@ func _fixed_process(delta):
 	# movimento 2D (x, y) -> 3D (x, 0, z)
 	var movimento = Vector3(direcao.x, 0, direcao.y) * velocidade * delta
 	var motion = personagem.move(movimento)
+	
+	# remover vertical
+	if personagem.is_colliding():
+		var y = personagem.get_translation().y
+		personagem.move(Vector3(0, -y, 0))
 
 func set_imovel(_imovel):
 	esta_imovel = _imovel
