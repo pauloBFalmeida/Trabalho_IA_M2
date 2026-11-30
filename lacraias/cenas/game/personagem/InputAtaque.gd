@@ -46,6 +46,9 @@ func _atacar():
 	for inimigo in corpos_dentro:
 		if inimigo.jogador_dentro_range(alcance_soco):
 			inimigo.receber_dano(dano_soco)
+	
+	for arvore in arvores_dentro:
+		arvore.derrubar()
 
 
 func _on_TimerAtaque_timeout():
@@ -64,11 +67,17 @@ func _mostrar_idle():
 
 
 var corpos_dentro = []
+var arvores_dentro = []
 
 func _on_Area_body_enter( body ):
 	if body.is_in_group("inimigos"):
 		corpos_dentro.append(body)
+	if body.is_in_group("arvores"):
+		arvores_dentro.append(body)
 
 func _on_Area_body_exit( body ):
 	if body.is_in_group("inimigos"):
 		corpos_dentro.erase(body)
+	if body.is_in_group("arvores"):
+		arvores_dentro.erase(body)
+
