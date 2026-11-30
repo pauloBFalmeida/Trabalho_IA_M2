@@ -1,14 +1,19 @@
-[gd_scene load_steps=7 format=1]
+[gd_scene load_steps=9 format=1]
 
 [ext_resource path="res://cenas/game/mundo/cenario/arvores/Arvore.gd" type="Script" id=1]
 [ext_resource path="res://cenas/game/mundo/cenario/mesh/sombra/mesh_chao_sombra.tres" type="Mesh" id=2]
 [ext_resource path="res://cenas/game/mundo/cenario/mesh/arvores/mesh_arvore.tres" type="Mesh" id=3]
 [ext_resource path="res://cenas/game/mundo/cenario/arvores/anim_Caindo.tres" type="Animation" id=4]
 [ext_resource path="res://cenas/game/mundo/cenario/arvores/anim_IDLE.tres" type="Animation" id=5]
+[ext_resource path="res://cenas/game/helpers/AreaHit.gd" type="Script" id=6]
 
 [sub_resource type="SphereShape" id=1]
 
 radius = 0.0491599
+
+[sub_resource type="SphereShape" id=2]
+
+radius = 0.109251
 
 [node name="Arvore" type="StaticBody"]
 
@@ -17,7 +22,7 @@ input/ray_pickable = false
 input/capture_on_drag = false
 shape_count = 1
 shapes/0/shape = SubResource( 1 )
-shapes/0/transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0322948, 0.0349306 )
+shapes/0/transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.133958, 0.0322948, 0.141142 )
 shapes/0/trigger = false
 collision/layers = 4097
 collision/mask = 31745
@@ -26,11 +31,12 @@ bounce = 0.0
 constant_linear_velocity = Vector3( 0, 0, 0 )
 constant_angular_velocity = Vector3( 0, 0, 0 )
 script/script = ExtResource( 1 )
+pode_derrubar = true
 
 [node name="CollisionShape" type="CollisionShape" parent="."]
 
 _import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
-transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0322948, 0.0349306 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.133958, 0.0322948, 0.141142 )
 shape = SubResource( 1 )
 trigger = false
 _update_shape_index = 0
@@ -62,7 +68,7 @@ material/0 = null
 
 _import_path = NodePath("Plane")
 _import_transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0 )
-transform/local = Transform( 0.25, 0, 0, 0, 0.176777, 0.176777, 0, -0.176777, 0.176777, 0, 0.0875, 0 )
+transform/local = Transform( -0.099589, 0.181276, -0.101325, -0.0836146, -0.00216298, 0.190944, 0.0747706, 0.239028, 0.0785717, 0.127544, 0.026359, 0.141907 )
 layers = 1
 geometry/visible = true
 geometry/material_override = null
@@ -93,6 +99,44 @@ playback/speed = 1.0
 blend_times = [  ]
 autoplay = "IDLE"
 
+[node name="AreaHit" type="Area" parent="."]
+
+_import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.144811, 0, 0.127302 )
+input/ray_pickable = false
+input/capture_on_drag = false
+shape_count = 1
+shapes/0/shape = SubResource( 2 )
+shapes/0/transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00974703, 0.0358184, 0.0229082 )
+shapes/0/trigger = true
+space_override = 0
+gravity_point = false
+gravity_distance_scale = 0.0
+gravity_vec = Vector3( 0, -1, 0 )
+gravity = 9.8
+linear_damp = 0.1
+angular_damp = 1.0
+priority = 0.0
+monitoring = true
+monitorable = true
+collision/layers = 1
+collision/mask = 1
+script/script = ExtResource( 6 )
+dano_jogador = 20
+dano_inimigo = 50
+
+[node name="CollisionShape" type="CollisionShape" parent="AreaHit"]
+
+_import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00974703, 0.0358184, 0.0229082 )
+shape = SubResource( 2 )
+trigger = true
+_update_shape_index = 0
+
 [connection signal="finished" from="AnimationPlayer" to="." method="_on_AnimationPlayer_finished"]
+
+[connection signal="body_enter" from="AreaHit" to="AreaHit" method="_on_AreaHit_body_enter"]
+
+[connection signal="body_exit" from="AreaHit" to="AreaHit" method="_on_AreaHit_body_exit"]
 
 

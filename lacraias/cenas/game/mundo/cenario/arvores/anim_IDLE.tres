@@ -46,4 +46,14 @@ tracks/3/keys = {
 "update": 0,
 "values": [ Vector3( 0, 0.0875, 0 ) ]
 }
+tracks/4/type = "value"
+tracks/4/path = NodePath("CollisionShape:transform/translation")
+tracks/4/interp = 1
+tracks/4/imported = false
+tracks/4/keys = {
+"times": FloatArray( 0 ),
+"transitions": FloatArray( 1 ),
+"update": 0,
+"values": [ Vector3( 0, 0.0322948, 0.0349306 ) ]
+}
 

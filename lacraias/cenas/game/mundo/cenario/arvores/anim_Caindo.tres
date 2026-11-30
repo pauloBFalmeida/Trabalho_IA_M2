@@ -36,4 +36,26 @@ tracks/2/keys = {
 "update": 0,
 "values": [ Vector3( 0, 0.0875, 0 ), Vector3( 0.0786641, 0.0648628, 0.0266605 ), Vector3( 0.127544, 0.026359, 0.141907 ), Vector3( 0.14264, 0.0393611, 0.130185 ), Vector3( 0.152703, 0.005, 0.122371 ) ]
 }
+tracks/3/type = "value"
+tracks/3/path = NodePath("CollisionShape:transform/translation")
+tracks/3/interp = 1
+tracks/3/imported = false
+tracks/3/keys = {
+"times": FloatArray( 0, 1 ),
+"transitions": FloatArray( 1, 1 ),
+"update": 1,
+"values": [ Vector3( 0, 0.0322948, 0.0349306 ), Vector3( 0.133958, 0.0322948, 0.141142 ) ]
+}
+tracks/4/type = "method"
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/imported = false
+tracks/4/keys = {
+"times": FloatArray( 1 ),
+"transitions": FloatArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "_on_arvore_bater_chao"
+} ]
+}
 

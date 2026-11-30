@@ -10,6 +10,7 @@ onready var vida_ui = get_node("Vida")
 var vida
 
 func _ready():
+	add_to_group("jogadores")
 	add_user_signal("morreu")
 	
 	vida = max_vida
