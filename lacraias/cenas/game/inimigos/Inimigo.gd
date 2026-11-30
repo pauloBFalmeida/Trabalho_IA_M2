@@ -91,6 +91,9 @@ func andar_ate_jogador(delta):
 	_olhar(direcao)
 
 func jogador_no_cone_visao(alcance):
+	# se nem esta dentro do range, nem teste
+	if not jogador_dentro_range(alcance): return false
+	
 	var alcance_sqrd = alcance * alcance
 
 	var direcao = jogador.get_translation() - get_translation()
