@@ -169,7 +169,14 @@ dano_soco = 15
 [node name="TimerAtaque" type="Timer" parent="Atacar"]
 
 process_mode = 1
-wait_time = 0.8
+wait_time = 0.6
+one_shot = true
+autostart = false
+
+[node name="TimerImovel" type="Timer" parent="Atacar"]
+
+process_mode = 1
+wait_time = 0.4
 one_shot = true
 autostart = false
 
@@ -207,6 +214,8 @@ trigger = false
 _update_shape_index = 0
 
 [connection signal="timeout" from="Atacar/TimerAtaque" to="Atacar" method="_on_TimerAtaque_timeout"]
+
+[connection signal="timeout" from="Atacar/TimerImovel" to="Atacar" method="_on_TimerImovel_timeout"]
 
 [connection signal="body_enter" from="Area" to="Atacar" method="_on_Area_body_enter"]
 

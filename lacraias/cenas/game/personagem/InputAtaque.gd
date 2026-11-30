@@ -16,6 +16,7 @@ var plane_protag_soco
 var movimento
 
 onready var timer_ataque = get_node("TimerAtaque")
+onready var timer_imovel = get_node("TimerImovel")
 
 var ataque_cooldown = false
 
@@ -37,8 +38,10 @@ func _atacar():
 	if ataque_cooldown:
 		return
 	
-	ataque_cooldown = true
 	timer_ataque.start()
+	ataque_cooldown = true
+	
+	timer_imovel.start()
 	movimento.set_imovel(true)
 	
 	_mostrar_ataque()
@@ -53,8 +56,11 @@ func _atacar():
 
 func _on_TimerAtaque_timeout():
 	ataque_cooldown = false
+
+func _on_TimerImovel_timeout():
 	movimento.set_imovel(false)
 	_mostrar_idle()
+
 
 func _mostrar_ataque():
 	plane_protag_frente.hide()
