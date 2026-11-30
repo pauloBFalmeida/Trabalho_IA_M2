@@ -18,7 +18,7 @@ _import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 
 _import_path = NodePath("Plane")
 _import_transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0 )
-transform/local = Transform( 30, 0, 0, 0, -4.88762e-06, 30, 0, -30, -4.88762e-06, 0, -0.01, 0 )
+transform/local = Transform( 30, 0, 0, 0, -4.88762e-06, 30, 0, -30, -4.88762e-06, -0.00132298, -0.01936, -0.000653625 )
 layers = 1
 geometry/visible = true
 geometry/material_override = null
@@ -40,7 +40,7 @@ material/0 = null
 [node name="Sprite3D" type="Sprite3D" parent="."]
 
 _import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
-transform/local = Transform( 1.5, 0, 0, 0, 0.00835354, 1.49998, 0, -1.49998, 0.00835354, 0, 0, -0.822546 )
+transform/local = Transform( 0.4, 0, 0, 0, 0.00222761, 0.399994, 0, -0.399994, 0.00222761, 0, 0, -0.896243 )
 visibility/visible = false
 layers = 1
 geometry/visible = true
@@ -82,27 +82,27 @@ _import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 
 [node name="Arvore" parent="Arvores" instance=ExtResource( 3 )]
 
-transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.120335, 0, -1.73734 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0274142, 0, -1.14566 )
 
 [node name="Arvore1" parent="Arvores" instance=ExtResource( 3 )]
 
-transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.689391, 0, -1.83841 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.186374, -0.001, -1.18048 )
 
 [node name="Arvore2" parent="Arvores" instance=ExtResource( 3 )]
 
-transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.54174, 0, -1.56666 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.403395, 0, -1.10298 )
 
 [node name="Arvore3" parent="Arvores" instance=ExtResource( 3 )]
 
-transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.448151, 0, -1.96643 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.106948, -0.001, -1.20424 )
 
 [node name="Arvore4" parent="Arvores" instance=ExtResource( 3 )]
 
-transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.970803, 0, -1.82515 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.245655, 0, -1.15771 )
 
 [node name="Arvore5" parent="Arvores" instance=ExtResource( 3 )]
 
-transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.96509, 0, -1.5261 )
+transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.512682, 0, -1.07887 )
 
 [node name="Arvore_TESTE" type="StaticBody" parent="Arvores"]
 

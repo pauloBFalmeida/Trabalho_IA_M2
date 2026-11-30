@@ -1,6 +1,6 @@
 [gd_resource type="Mesh" load_steps=3 format=1]
 
-[ext_resource path="res://assets/artes/cenario/cenario.tex" type="Texture" id=1]
+[ext_resource path="res://assets/artes/cenario/sombra_fundo.tex" type="Texture" id=1]
 
 [sub_resource type="FixedMaterial" id=1]
 
@@ -14,7 +14,7 @@ flags/colarray_is_srgb = true
 params/blend_mode = 0
 params/depth_draw = 1
 params/line_width = -1.41999e+26
-fixed_flags/use_alpha = true
+fixed_flags/use_alpha = false
 fixed_flags/use_color_array = false
 fixed_flags/use_point_size = false
 fixed_flags/discard_alpha = false
@@ -47,7 +47,7 @@ surfaces/0 = {
 "arrays": [ Vector3Array( -0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0 ), Vector3Array( 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1 ), null, null, Vector2Array( 0, 1, 1, 1, 1, 0, 0, 0 ), null, null, null, IntArray( 0, 2, 1, 0, 3, 2 ) ],
 "material": SubResource( 1 ),
 "morph_arrays": [  ],
-"name": "chao",
+"name": "chao_sombra",
 "primitive": 4
 }
 custom_aabb/custom_aabb = AABB( 0, 0, 0, 0, 0, 0 )
