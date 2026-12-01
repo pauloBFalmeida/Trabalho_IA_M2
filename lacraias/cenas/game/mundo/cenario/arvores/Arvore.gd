@@ -19,11 +19,12 @@ func _ready():
 	# rotaciona a sompra pra nao ficar sempre igual
 	sombra_plane.rotate_z(rand_range(PI, -PI))
 	
-	# altura da sombra um pouco aleatoria para nao colidir com outras
-	var altura_offset = -0.001 + rand_range(-0.0001, -0.0005)
-	var pos = sombra_plane.get_translation()
-	pos.y += altura_offset
-	sombra_plane.set_translation(pos)
+	## -- sobre escrito pela animacao idle --
+	# # altura da sombra um pouco aleatoria para nao colidir com outras
+	# var altura_offset = -0.001 + rand_range(-0.0001, -0.0005)
+	# var pos = sombra_plane.get_translation()
+	# pos.y += altura_offset
+	# sombra_plane.set_translation(pos)
 
 func derrubar():
 	if not pode_derrubar:

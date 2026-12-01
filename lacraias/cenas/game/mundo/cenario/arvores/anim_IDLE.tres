@@ -56,4 +56,14 @@ tracks/4/keys = {
 "update": 0,
 "values": [ Vector3( 0, 0.0322948, 0.0349306 ) ]
 }
+tracks/5/type = "value"
+tracks/5/path = NodePath("PlaneSombra:transform/translation")
+tracks/5/interp = 1
+tracks/5/imported = false
+tracks/5/keys = {
+"times": FloatArray( 0 ),
+"transitions": FloatArray( 1 ),
+"update": 0,
+"values": [ Vector3( 0, -0.01, 0.0399453 ) ]
+}
 
