@@ -1,19 +1,24 @@
-[gd_scene load_steps=4 format=1]
+[gd_scene load_steps=5 format=1]
 
 [ext_resource path="res://cenas/game/mundo/cenario/mesh/chao/mesh_chao_claro.tres" type="Mesh" id=1]
-[ext_resource path="res://cenas/game/mundo/cenario/arvores/Arvore.tscn" type="PackedScene" id=2]
-[ext_resource path="res://cenas/game/mundo/cenario/arvores/ArvoreCinza.tscn" type="PackedScene" id=3]
+[ext_resource path="res://cenas/game/mundo/cenario/mesh/chao/mesh_chao_escuro.tres" type="Mesh" id=2]
+[ext_resource path="res://cenas/game/mundo/cenario/arvores/Arvore.tscn" type="PackedScene" id=3]
+[ext_resource path="res://cenas/game/mundo/cenario/arvores/ArvoreCinza.tscn" type="PackedScene" id=4]
 
-[node name="Chao" type="Spatial"]
+[node name="Cenario" type="Spatial"]
 
 _import_path = NodePath(".")
 _import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 
-[node name="PlaneChao" type="MeshInstance" parent="."]
+[node name="Chao" type="Spatial" parent="."]
+
+_import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+
+[node name="PlaneChao" type="MeshInstance" parent="Chao"]
 
 _import_path = NodePath("Plane")
 _import_transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0 )
-transform/local = Transform( 30, 0, 0, 0, -4.88762e-06, 30, 0, -30, -4.88762e-06, -0.00132298, -0.01936, -0.000653625 )
+transform/local = Transform( 10, 0, 0, 0, -1.62921e-06, 10, 0, -10, -1.62921e-06, -0.001323, -0.019, -0.000654 )
 layers = 1
 geometry/visible = true
 geometry/material_override = null
@@ -32,44 +37,93 @@ mesh/mesh = ExtResource( 1 )
 mesh/skeleton = NodePath("..")
 material/0 = null
 
+[node name="PlaneChaoEscuroNegZ" type="MeshInstance" parent="Chao"]
+
+_import_path = NodePath("Plane")
+_import_transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0 )
+transform/local = Transform( 10, 0, 0, 0, -1.62921e-06, 10, 0, -10, -1.62921e-06, -0.001323, -0.018, -6.42204 )
+layers = 1
+geometry/visible = true
+geometry/material_override = null
+geometry/cast_shadow = 1
+geometry/receive_shadows = false
+geometry/range_begin = 0.0
+geometry/range_end = 0.0
+geometry/extra_cull_margin = 0.0
+geometry/billboard = false
+geometry/billboard_y = false
+geometry/depth_scale = false
+geometry/visible_in_all_rooms = false
+geometry/use_baked_light = true
+geometry/baked_light_tex_id = 0
+mesh/mesh = ExtResource( 2 )
+mesh/skeleton = NodePath("..")
+material/0 = null
+
+[node name="PlaneChaoEscuroPosZ" type="MeshInstance" parent="Chao"]
+
+_import_path = NodePath("Plane")
+_import_transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0 )
+transform/local = Transform( 10, 0, 0, 0, -1.62921e-06, 10, 0, -10, -1.62921e-06, -0.001323, -0.018, 5.6738 )
+layers = 1
+geometry/visible = true
+geometry/material_override = null
+geometry/cast_shadow = 1
+geometry/receive_shadows = false
+geometry/range_begin = 0.0
+geometry/range_end = 0.0
+geometry/extra_cull_margin = 0.0
+geometry/billboard = false
+geometry/billboard_y = false
+geometry/depth_scale = false
+geometry/visible_in_all_rooms = false
+geometry/use_baked_light = true
+geometry/baked_light_tex_id = 0
+mesh/mesh = ExtResource( 2 )
+mesh/skeleton = NodePath("..")
+material/0 = null
+
 [node name="Arvores" type="Spatial" parent="."]
 
 _import_transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 
-[node name="Arvore" parent="Arvores" instance=ExtResource( 2 )]
+[node name="Arvore" parent="Arvores" instance=ExtResource( 3 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.117492, 0, -1.14566 )
 
-[node name="Arvore1" parent="Arvores" instance=ExtResource( 2 )]
+[node name="Arvore1" parent="Arvores" instance=ExtResource( 3 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.335378, 0, -1.26353 )
 
-[node name="Arvore2" parent="Arvores" instance=ExtResource( 2 )]
+[node name="Arvore2" parent="Arvores" instance=ExtResource( 3 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58716, 0, -1.10298 )
 
-[node name="Arvore3" parent="Arvores" instance=ExtResource( 2 )]
+[node name="Arvore3" parent="Arvores" instance=ExtResource( 3 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.106948, 0, -1.20424 )
 
-[node name="Arvore4" parent="Arvores" instance=ExtResource( 2 )]
+[node name="Arvore4" parent="Arvores" instance=ExtResource( 3 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.383897, 0, -1.15771 )
 
-[node name="Arvore5" parent="Arvores" instance=ExtResource( 2 )]
+[node name="Arvore5" parent="Arvores" instance=ExtResource( 3 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.708218, 0, -1.07887 )
 
-[node name="ArvoreCinza" parent="Arvores" instance=ExtResource( 3 )]
+[node name="ArvoreCinza" parent="Arvores" instance=ExtResource( 4 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.539391, 0, -1.31997 )
+pode_derrubar = false
 
-[node name="ArvoreCinza1" parent="Arvores" instance=ExtResource( 3 )]
+[node name="ArvoreCinza1" parent="Arvores" instance=ExtResource( 4 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.01374, 0, -1.03717 )
+pode_derrubar = false
 
-[node name="ArvoreCinza2" parent="Arvores" instance=ExtResource( 3 )]
+[node name="ArvoreCinza2" parent="Arvores" instance=ExtResource( 4 )]
 
 transform/local = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.818209, 0, -1.23951 )
+pode_derrubar = false
 
 
