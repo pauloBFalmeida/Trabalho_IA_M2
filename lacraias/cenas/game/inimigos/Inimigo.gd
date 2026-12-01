@@ -3,6 +3,10 @@
 ##
 extends KinematicBody
 
+const PARTES_PARTICULAS = preload("res://cenas/game/inimigos/partes/PartesParticles.tscn")
+
+export(int) var tipo_inimigo = 1
+
 export(NodePath) var jogador_path
 export(NodePath) var mesh_imagem_path
 export(NodePath) var cerebro_path
@@ -45,6 +49,7 @@ var vida
 func _ready():
 	add_to_group("inimigos")
 	add_user_signal("matado")
+
 	
 	jogador = get_node(jogador_path)
 	mesh_imagem = get_node(mesh_imagem_path)
@@ -207,19 +212,24 @@ func receber_cura(cura):
 func _matar():
 	emit_signal("matado")
 	
-	mesh_imagem.hide()
-	cerebro.queue_free()
-	sprite_notify.queue_free()
-	sprite_visao.queue_free()
+	_spawnar_partes_particulas()
 	
-	# espera 2 seg
-	for i in range(60):
-		yield(get_tree(), "fixed_frame")
+	yield(get_tree(), "fixed_frame")
 	
 	queue_free()
 
+func _spawnar_partes_particulas():
+	var partes_part = PARTES_PARTICULAS.instance()
+	get_parent().add_child(partes_part)
+	
+	var posicao = get_translation()
+	partes_part.set_posicao(posicao)
+	
+	partes_part.set_tipo(tipo_inimigo)
+
+
 # ---------------------------------------------------------
-# Vida
+# Empurrao
 # ---------------------------------------------------------
 
 func _empurrao():

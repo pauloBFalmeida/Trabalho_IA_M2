@@ -30,6 +30,7 @@ collide_with/rigid = true
 collide_with/character = true
 collision/margin = 0.001
 script/script = ExtResource( 1 )
+tipo_inimigo = 1
 jogador_path = null
 mesh_imagem_path = NodePath("Sprite3D/Plane")
 cerebro_path = NodePath("CerebroBesouro")

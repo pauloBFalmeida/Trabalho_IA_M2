@@ -1,3 +1,5 @@
+## Mundo
+##
 extends Spatial
 
 export(NodePath) var personagem_path
@@ -11,3 +13,4 @@ func _ready():
 	
 	_abelha.add_abelha(_abelha1)
 	_abelha1.add_abelha(_abelha)
+	
