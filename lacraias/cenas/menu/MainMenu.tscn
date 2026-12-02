@@ -82,6 +82,8 @@ flat = false
 
 [node name="TelaCarregamento" parent="." instance=ExtResource( 4 )]
 
+visibility/visible = false
+
 [connection signal="pressed" from="ButtonJogar" to="." method="_on_ButtonJogar_pressed"]
 
 [connection signal="pressed" from="ButtonSair" to="." method="_on_ButtonSair_pressed"]
