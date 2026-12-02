@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=1]
+[gd_scene load_steps=3 format=1]
 
 [ext_resource path="res://cenas/menu/MainMenu.gd" type="Script" id=1]
+[ext_resource path="res://assets/artes/util/branco_1.tex" type="Texture" id=2]
 
 [node name="MainMenu" type="Control"]
 
@@ -16,6 +17,12 @@ margin/top = 0.0
 margin/right = 0.0
 margin/bottom = 0.0
 script/script = ExtResource( 1 )
+
+[node name="SpriteBG" type="Sprite" parent="."]
+
+transform/scale = Vector2( 480, 272 )
+texture = ExtResource( 2 )
+centered = false
 
 [node name="Label" type="Label" parent="."]
 
