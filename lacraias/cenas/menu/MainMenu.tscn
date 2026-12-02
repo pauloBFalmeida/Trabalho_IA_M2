@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=1]
+[gd_scene load_steps=4 format=1]
 
 [ext_resource path="res://cenas/menu/MainMenu.gd" type="Script" id=1]
 [ext_resource path="res://assets/artes/util/branco_1.tex" type="Texture" id=2]
+[ext_resource path="res://assets/menus/fontes/alagard_big.fnt" type="BitmapFont" id=3]
 
 [node name="MainMenu" type="Control"]
 
@@ -24,18 +25,19 @@ transform/scale = Vector2( 480, 272 )
 texture = ExtResource( 2 )
 centered = false
 
-[node name="Label" type="Label" parent="."]
+[node name="LabelTitulo" type="Label" parent="."]
 
 focus/ignore_mouse = true
 focus/stop_mouse = true
 size_flags/horizontal = 2
 size_flags/vertical = 0
-margin/left = 215.0
-margin/top = 20.0
-margin/right = 266.0
-margin/bottom = 34.0
+margin/left = 96.0
+margin/top = 19.0
+margin/right = 384.0
+margin/bottom = 79.0
+custom_fonts/font = ExtResource( 3 )
 custom_colors/font_color = Color( 0, 0, 0, 1 )
-text = "Lacraias"
+text = "Punch UP"
 percent_visible = 1.0
 lines_skipped = 0
 max_lines_visible = -1
@@ -49,9 +51,9 @@ focus/stop_mouse = true
 size_flags/horizontal = 2
 size_flags/vertical = 2
 margin/left = 36.0
-margin/top = 80.0
+margin/top = 115.0
 margin/right = -36.0
-margin/bottom = 100.0
+margin/bottom = 135.0
 toggle_mode = false
 enabled_focus_mode = 2
 shortcut = null
