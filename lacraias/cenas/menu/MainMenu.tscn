@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=1]
+[gd_scene load_steps=4 format=1]
 
 [ext_resource path="res://cenas/menu/MainMenu.gd" type="Script" id=1]
 [ext_resource path="res://assets/artes/util/branco_1.tex" type="Texture" id=2]
 [ext_resource path="res://assets/menus/fontes/alagard_big.fnt" type="BitmapFont" id=3]
-[ext_resource path="res://cenas/menu/TelaCarregamento.tscn" type="PackedScene" id=4]
 
 [node name="MainMenu" type="Control"]
 
@@ -79,10 +78,6 @@ enabled_focus_mode = 2
 shortcut = null
 text = "Sair"
 flat = false
-
-[node name="TelaCarregamento" parent="." instance=ExtResource( 4 )]
-
-visibility/visible = false
 
 [connection signal="pressed" from="ButtonJogar" to="." method="_on_ButtonJogar_pressed"]
 

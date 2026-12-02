@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=1]
+[gd_scene load_steps=2 format=1]
 
 [ext_resource path="res://assets/artes/util/branco_1.tex" type="Texture" id=1]
-[ext_resource path="res://assets/menus/fontes/dogicapixel_botoes.fnt" type="BitmapFont" id=2]
 
 [node name="TelaCarregamento" type="Control"]
 
@@ -29,9 +28,8 @@ size_flags/horizontal = 2
 size_flags/vertical = 0
 margin/left = 26.0
 margin/top = 174.0
-margin/right = 282.0
+margin/right = 293.0
 margin/bottom = 250.0
-custom_fonts/font = ExtResource( 2 )
 text = "Carregando . . ."
 valign = 2
 percent_visible = 1.0
