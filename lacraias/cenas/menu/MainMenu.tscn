@@ -1,8 +1,13 @@
-[gd_scene load_steps=4 format=1]
+[gd_scene load_steps=9 format=1]
 
 [ext_resource path="res://cenas/menu/MainMenu.gd" type="Script" id=1]
 [ext_resource path="res://assets/artes/util/branco_1.tex" type="Texture" id=2]
 [ext_resource path="res://assets/menus/fontes/alagard_big.fnt" type="BitmapFont" id=3]
+[ext_resource path="res://assets/menus/botoes/sair.tex" type="Texture" id=4]
+[ext_resource path="res://assets/menus/botoes/sair_hover.tex" type="Texture" id=5]
+[ext_resource path="res://assets/menus/botoes/jogar.tex" type="Texture" id=6]
+[ext_resource path="res://assets/menus/botoes/jogar_hover.tex" type="Texture" id=7]
+[ext_resource path="res://assets/menus/fontes/dogica_mini.fnt" type="BitmapFont" id=8]
 
 [node name="MainMenu" type="Control"]
 
@@ -18,9 +23,18 @@ margin/top = 0.0
 margin/right = 0.0
 margin/bottom = 0.0
 script/script = ExtResource( 1 )
+duracao_flash = 2.3
 
 [node name="SpriteBG" type="Sprite" parent="."]
 
+transform/scale = Vector2( 480, 272 )
+texture = ExtResource( 2 )
+centered = false
+modulate = Color( 0.332031, 0.332031, 0.332031, 1 )
+
+[node name="SpriteBGFlash" type="Sprite" parent="."]
+
+visibility/opacity = 0.6
 transform/scale = Vector2( 480, 272 )
 texture = ExtResource( 2 )
 centered = false
@@ -32,10 +46,10 @@ focus/ignore_mouse = true
 focus/stop_mouse = true
 size_flags/horizontal = 2
 size_flags/vertical = 0
-margin/left = 96.0
-margin/top = 19.0
-margin/right = 384.0
-margin/bottom = 79.0
+margin/left = 19.0
+margin/top = 46.0
+margin/right = 307.0
+margin/bottom = 106.0
 custom_fonts/font = ExtResource( 3 )
 custom_colors/font_color = Color( 0, 0, 0, 1 )
 text = "Punch UP"
@@ -43,44 +57,76 @@ percent_visible = 1.0
 lines_skipped = 0
 max_lines_visible = -1
 
-[node name="ButtonJogar" type="Button" parent="."]
+[node name="ButtonSair" type="TextureButton" parent="."]
 
-anchor/left = 3
-anchor/right = 3
+focus_neighbour/top = NodePath("../ButtonJogar")
 focus/ignore_mouse = false
 focus/stop_mouse = true
 size_flags/horizontal = 2
 size_flags/vertical = 2
-margin/left = 36.0
-margin/top = 115.0
-margin/right = -36.0
-margin/bottom = 135.0
+margin/left = 326.0
+margin/top = 150.0
+margin/right = 454.0
+margin/bottom = 278.0
 toggle_mode = false
 enabled_focus_mode = 2
 shortcut = null
-text = "Jogar"
-flat = false
+textures/normal = ExtResource( 4 )
+textures/pressed = ExtResource( 5 )
+textures/hover = ExtResource( 5 )
+textures/disabled = ExtResource( 4 )
+textures/focused = ExtResource( 5 )
+params/resize_mode = 0
+params/stretch_mode = 0
 
-[node name="ButtonSair" type="Button" parent="."]
+[node name="ButtonJogar" type="TextureButton" parent="."]
 
-anchor/left = 3
-anchor/right = 3
+focus_neighbour/bottom = NodePath("../ButtonSair")
 focus/ignore_mouse = false
 focus/stop_mouse = true
 size_flags/horizontal = 2
 size_flags/vertical = 2
-margin/left = 37.0
-margin/top = 199.0
-margin/right = -35.0
-margin/bottom = 219.0
+margin/left = 328.0
+margin/top = 81.0
+margin/right = 456.0
+margin/bottom = 209.0
 toggle_mode = false
 enabled_focus_mode = 2
 shortcut = null
-text = "Sair"
-flat = false
+textures/normal = ExtResource( 6 )
+textures/pressed = ExtResource( 7 )
+textures/hover = ExtResource( 7 )
+textures/disabled = ExtResource( 6 )
+textures/focused = ExtResource( 7 )
+params/resize_mode = 0
+params/stretch_mode = 0
 
-[connection signal="pressed" from="ButtonJogar" to="." method="_on_ButtonJogar_pressed"]
+[node name="LabelCreditos" type="Label" parent="."]
+
+focus/ignore_mouse = true
+focus/stop_mouse = true
+size_flags/horizontal = 2
+size_flags/vertical = 0
+margin/left = 8.0
+margin/top = 252.0
+margin/right = 418.0
+margin/bottom = 266.0
+custom_fonts/font = ExtResource( 8 )
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+text = "por Paulo Almeida e Maria Eduarda Nabarro"
+percent_visible = 1.0
+lines_skipped = 0
+max_lines_visible = -1
+
+[node name="TweenFlash" type="Tween" parent="."]
+
+playback/process_mode = 1
+playback/active = false
+playback/repeat = false
+playback/speed = 1.0
 
 [connection signal="pressed" from="ButtonSair" to="." method="_on_ButtonSair_pressed"]
+
+[connection signal="pressed" from="ButtonJogar" to="." method="_on_ButtonJogar_pressed"]
 
 
