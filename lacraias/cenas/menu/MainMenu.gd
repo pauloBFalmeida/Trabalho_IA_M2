@@ -21,7 +21,7 @@ func _on_ButtonSair_pressed():
 	get_tree().quit()
 
 func _on_ButtonJogar_pressed():
-	get_parent().ir_jogo()
+	Globais.ir_jogo()
 
 func _tween_flash(_in, _out):
 	tween_flash.interpolate_property(

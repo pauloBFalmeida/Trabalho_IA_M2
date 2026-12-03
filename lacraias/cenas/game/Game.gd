@@ -16,7 +16,7 @@ func _process(delta):
 		call_deferred("_voltar_menu")
 
 func _voltar_menu():
-	get_tree().change_scene("res://cenas/menu/MainMenu.tscn")
+	Globais.ir_menu()
 
 
 func _acabar_jogo():
