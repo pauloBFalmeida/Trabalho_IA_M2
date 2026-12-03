@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=1]
+[gd_scene load_steps=7 format=1]
 
 [ext_resource path="res://assets/artes/util/branco_1.tex" type="Texture" id=1]
+[ext_resource path="res://assets/menus/carregando/load_1.tex" type="Texture" id=2]
+[ext_resource path="res://assets/menus/carregando/load_2.tex" type="Texture" id=3]
+[ext_resource path="res://assets/menus/carregando/load_3.tex" type="Texture" id=4]
+[ext_resource path="res://assets/menus/carregando/load_4.tex" type="Texture" id=5]
+[ext_resource path="res://assets/menus/carregando/load_5.tex" type="Texture" id=6]
 
 [node name="TelaCarregamento" type="Control"]
 
@@ -20,20 +25,39 @@ texture = ExtResource( 1 )
 centered = false
 modulate = Color( 0.343301, 0.332336, 0.351562, 1 )
 
-[node name="LabelCarreg" type="Label" parent="."]
+[node name="SpriteLoad1" type="Sprite" parent="."]
 
-focus/ignore_mouse = true
-focus/stop_mouse = true
-size_flags/horizontal = 2
-size_flags/vertical = 0
-margin/left = 26.0
-margin/top = 174.0
-margin/right = 293.0
-margin/bottom = 250.0
-text = "Carregando . . ."
-valign = 2
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
+transform/pos = Vector2( 16, 200 )
+z/z = 1
+texture = ExtResource( 2 )
+centered = false
+
+[node name="SpriteLoad2" type="Sprite" parent="."]
+
+transform/pos = Vector2( 80, 200 )
+z/z = 1
+texture = ExtResource( 3 )
+centered = false
+
+[node name="SpriteLoad3" type="Sprite" parent="."]
+
+transform/pos = Vector2( 144, 200 )
+z/z = 1
+texture = ExtResource( 4 )
+centered = false
+
+[node name="SpriteLoad4" type="Sprite" parent="."]
+
+transform/pos = Vector2( 208, 200 )
+z/z = 1
+texture = ExtResource( 5 )
+centered = false
+
+[node name="SpriteLoad5" type="Sprite" parent="."]
+
+transform/pos = Vector2( 272, 200 )
+z/z = 1
+texture = ExtResource( 6 )
+centered = false
 
 
